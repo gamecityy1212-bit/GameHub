@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Hub – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Game Hub</h1>
+    <nav><a class="on" href="home.html">Home</a><a href="profit.html">Profit History</a><button id="logoutBtn" class="ghost">Log out</button></nav>
+  </header>
+
+  <div class="stats">
+    <a class="stat yday" href="profit.html"><span>Yesterday's profit</span><strong id="ydayAmt">₹0</strong><small id="ydayNote"></small></a>
+    <div class="stat"><span>Today so far</span><strong id="todayAmt">₹0</strong></div>
+    <div class="stat"><span>Pending today</span><strong id="pendAmt">None</strong></div>
+  </div>
+
+  <div class="panel">
+    <h2>Check a time slot</h2>
+    <label for="date">Date</label>
+    <input id="date" type="date">
+    <div class="row">
+      <div><label for="start">From</label><input id="start" type="time" step="900" value="10:00"></div>
+      <div><label for="end">To</label><input id="end" type="time" step="900" value="10:30"></div>
+    </div>
+    <label class="check"><input id="midnight" type="checkbox"> End at midnight (12:00 AM)</label>
+    <label for="nickname">Nickname <small>(optional)</small></label>
+    <input id="nickname" placeholder="e.g. Tanmay" maxlength="30">
+    <label for="price">Booking price (₹) <small>(required, per slot)</small></label>
+    <input id="price" type="number" min="1" inputmode="numeric" placeholder="e.g. 500">
+    <label class="check"><input id="prepaid" type="checkbox"> Prepaid (money already received)</label>
+    <div id="formErr" class="err" role="alert"></div>
+    <button id="checkBtn" class="primary">Check slots</button>
+    <div id="result"></div>
+  </div>
+
+  <section class="panel" aria-labelledby="todayScheduleTitle">
+    <h2 id="todayScheduleTitle">Today's schedule</h2>
+    <p id="todayScheduleDate" class="schedule-date"></p>
+    <div id="todaySchedule" class="schedule-grid" aria-live="polite"></div>
+  </section>
+
+  <div class="panel">
+    <h2>Payments to collect</h2>
+    <ul id="pendingList" class="list"></ul>
+  </div>
+</div>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

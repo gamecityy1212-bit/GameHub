@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Hub – Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <section class="panel">
+    <img class="logo" src="assets/Game%20Hub%20Image.png" alt="Game Hub logo">
+    <h1>Game Hub</h1>
+    <p class="sub">Staff login</p>
+    <label for="lid">Email or login ID</label>
+    <input id="lid" autocomplete="username" autocapitalize="off">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div id="loginErr" class="err" role="alert"></div>
+    <button id="loginBtn" class="primary">Log in</button>
+    <div id="demoNote" class="demo hidden">Demo mode: Firebase is not set up yet. Use ID <b>player1</b> and password <b>demo123</b>.</div>
+  </section>
+</div>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

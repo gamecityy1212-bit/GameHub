@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bookings/{id} {
+      // Signed-in staff can read all bookings
+      allow read: if request.auth != null;
+
+      // Create a valid booking for Screen 1 or Screen 2
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['date','screen','start','end','price','prepaid','paymentStatus','amountReceived','status','uid'])
+        && request.resource.data.screen in [1, 2]
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.start < request.resource.data.end
+        && request.resource.data.price is number && request.resource.data.price > 0
+        && request.resource.data.paymentStatus in ['prepaid', 'pending'];
+
+      // Later changes are limited to payment fields and status
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus','amountReceived','receivedAt','status'])
+        && request.resource.data.amountReceived is number
+        && request.resource.data.amountReceived >= resource.data.amountReceived
+        && request.resource.data.amountReceived <= resource.data.price
+        && ((request.resource.data.amountReceived < resource.data.price && request.resource.data.paymentStatus == 'pending')
+          || (request.resource.data.amountReceived == resource.data.price && request.resource.data.paymentStatus == 'received'));
+
+      // Staff may remove a booking when a customer cancels it.
+      allow delete: if request.auth != null;
+    }
+  }
+}

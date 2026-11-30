@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Hub – Profit History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap wide">
+  <header class="top">
+    <h1>Game Hub</h1>
+    <nav><a href="home.html">Home</a><a class="on" href="profit.html">Profit History</a><button id="logoutBtn" class="ghost">Log out</button></nav>
+  </header>
+
+  <div class="panel">
+    <div class="calhead">
+      <div><h2>Profit History</h2><label for="pickDate">Check a date</label><input id="pickDate" type="date"></div>
+      <div class="months"><button id="prevBtn" class="ghost" aria-label="Previous month">‹</button><strong id="monthLabel"></strong><button id="nextBtn" class="ghost" aria-label="Next month">›</button></div>
+    </div>
+    <div class="stats five">
+      <div class="stat"><span>Month profit</span><strong id="sMonth">₹0</strong></div>
+      <div class="stat"><span>Active days</span><strong id="sDays">0</strong></div>
+      <div class="stat"><span>Best day</span><strong id="sBest" class="sm">None</strong></div>
+      <div class="stat"><span>Average per day</span><strong id="sAvg">₹0</strong></div>
+      <div class="stat"><span>Bookings</span><strong id="sBook">0</strong></div>
+    </div>
+    <p class="legend"><i class="dot"></i> unpaid bookings &nbsp; <i class="box"></i> yesterday</p>
+    <div id="cal" class="cal"></div>
+  </div>
+
+  <div class="panel">
+    <h2 id="dayTitle">Daily breakdown</h2>
+    <ul id="dayRows" class="list"></ul>
+    <p id="dayTotal" class="total"></p>
+  </div>
+</div>
+<script type="module" src="js/profit.js"></script>
+</body>
+</html>
